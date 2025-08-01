@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="search-bar">
+            <input type="text" placeholder='enter-city' id="search"/>
+            <img src="search.png" alt="search">
+        </div>
+        <div class="main-body" id="main-body">
+            <div class="image" id="image">
+                <img src="clear.png" alt="img" onclick="search()">
+            </div>
+            <h1 class="temprature" id="temprature"></h1>
+            <h2 class="city">new york</h2>
+        </div>
+        <div class="detsils">
+            <div class="col">
+                <img src="humidity.png" alt="img">
+                <div class="info">
+                    <h3 class="humidity">51 %</h3>
+                    <h2>humidity</h2>
+                </div>
+            </div>
+            <div class="wind">
+                <img src="wind.png" alt="img">
+                <div class="wind-info">
+                    <h3 class="wind">23km/hr</h3>
+                    <h2>wind speed</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script type="text/javascript">
+        const apikey = "adcae02f15762061893e6e24c3a88bde";
+        const searchbox = document.querySelector(".search-bar input");
+        const searchbtn = document.querySelector(".search-bar img");
+      
+        async function weatherCheck(city) {
+            const apiurl = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apikey}`;
+            const response = await fetch(apiurl);
+            const data = await response.json();
+      
+            if (data.cod == 200) { // success
+              document.querySelector(".city").innerHTML = data.name;
+              document.querySelector(".temprature").innerHTML = `${data.main.temp} &deg;C`;
+              document.querySelector(".humidity").innerHTML = `${data.main.humidity} %`;
+              document.querySelector(".wind").innerHTML = `${data.wind.speed} km/h`;
+            } else {
+              alert("City not found!");
+            }
+        }
+      
+        searchbtn.addEventListener('click', () => {
+            weatherCheck(searchbox.value);
+        });
+      </script>
+      
+</body>
+</html>
